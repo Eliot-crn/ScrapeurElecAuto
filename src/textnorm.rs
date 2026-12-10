@@ -129,6 +129,7 @@ pub fn fold_with_map(text: &str) -> FoldMap {
 pub static WORD_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"[\p{L}\p{N}]+").unwrap());
 
 /// Mots normalisés (lettres/chiffres).
+#[allow(dead_code)] // conservé pour les tests et la parité avec la version Python
 pub fn words(text: &str) -> Vec<String> {
     let f = fold(text);
     WORD_RE.find_iter(&f).map(|m| m.as_str().to_string()).collect()
@@ -218,6 +219,7 @@ pub fn is_stopword(word: &str, lang: Option<&str>) -> bool {
 }
 
 /// Mot déjà normalisé : mot vide ?
+#[allow(dead_code)] // conservé pour les tests et la parité avec la version Python
 pub fn is_stopword_folded(w: &str) -> bool {
     ALL_STOPWORDS.contains(w)
 }
@@ -294,6 +296,7 @@ impl CharIndex {
 }
 
 /// Coupe une chaîne à au plus `max` caractères en ajoutant « … ».
+#[allow(dead_code)] // conservé pour les tests et la parité avec la version Python
 pub fn ellipsize(s: &str, max: usize) -> String {
     if char_len(s) <= max {
         s.to_string()

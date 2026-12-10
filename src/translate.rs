@@ -144,6 +144,7 @@ impl Translator {
         *self.last_error.lock().unwrap_or_else(|e| e.into_inner()) = format!("{provider} : {err}");
     }
 
+    #[allow(dead_code)] // conservé pour les tests et la parité avec la version Python
     pub fn available(&self) -> bool {
         !self.providers().is_empty()
     }

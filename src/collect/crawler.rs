@@ -76,6 +76,7 @@ pub enum Progress<'a> {
 pub type ProgressFn = Arc<dyn Fn(Progress<'_>) + Send + Sync>;
 
 /// Résultat d'une MAJ de site (`_result` de la version Python).
+#[allow(dead_code)] // conservé pour les tests et la parité avec la version Python
 #[derive(Debug, Clone)]
 pub struct CrawlOutcome {
     pub status: String,
@@ -137,6 +138,7 @@ pub fn vehicle_fields(fields: &mut Row, tv: Option<&Vehicle>) {
 }
 
 // ------------------------------------------------------------------------------ crawler
+#[allow(dead_code)] // conservé pour les tests et la parité avec la version Python
 pub struct SiteCrawler {
     pub db: Arc<Db>,
     pub site: Row,

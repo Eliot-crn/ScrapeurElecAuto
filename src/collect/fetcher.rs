@@ -18,6 +18,7 @@ use crate::db::{Row, RowExt};
 use crate::textnorm::fold;
 
 // ------------------------------------------------------------------------------ erreurs
+#[allow(dead_code)] // conservé pour les tests et la parité avec la version Python
 #[derive(Debug, Clone)]
 pub enum FetchError {
     /// Erreur réseau ou HTTP (FetchError de la version Python).
@@ -484,6 +485,7 @@ pub fn decode_body(content: &[u8], content_type: &str) -> String {
     encoding.decode_without_bom_handling(content).0.into_owned()
 }
 
+#[allow(dead_code)] // conservé pour les tests et la parité avec la version Python
 #[derive(Debug, Clone)]
 pub struct Response {
     pub url: String,
@@ -497,6 +499,7 @@ impl Response {
     pub fn json(&self) -> Result<Value, FetchError> {
         serde_json::from_str(&self.text).map_err(|_| FetchError::net("Réponse JSON invalide"))
     }
+    #[allow(dead_code)] // conservé pour les tests et la parité avec la version Python
     pub fn header(&self, k: &str) -> &str {
         self.headers.get(k).map(String::as_str).unwrap_or("")
     }

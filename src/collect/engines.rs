@@ -126,7 +126,7 @@ fn class_str(el: ElementRef) -> String {
     el.value().attr("class").map(|c| c.split_whitespace().collect::<Vec<_>>().join(" ")).unwrap_or_default()
 }
 
-fn name(el: ElementRef) -> &str {
+fn name(el: ElementRef<'_>) -> &str {
     el.value().name()
 }
 
@@ -1416,9 +1416,6 @@ pub fn single_page_text(html: &str) -> String {
     }
 }
 
-pub fn host_of(url: &str) -> String {
-    super::fetcher::netloc_of(url)
-}
 
 #[cfg(test)]
 mod tests {

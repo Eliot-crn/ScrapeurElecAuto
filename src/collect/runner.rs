@@ -131,9 +131,16 @@ impl UpdateManager {
         drop(st);
         if !running {
             // MAJ lancée depuis un autre poste sur la même base
-            out["remote"] = self.db.remote_update(&self.holder).map(Value::String).unwrap_or(Value::Null);
+            out["remote"] = self.remote_message().map(Value::String).unwrap_or(Value::Null);
         }
         out
+    }
+
+    /// MAJ en cours sur un autre poste partageant la base : message à afficher.
+    pub fn remote_message(&self) -> Option<String> {
+        self.db
+            .remote_update(&self.holder)
+            .map(|h| format!("Mise à jour en cours sur le poste « {h} » (base partagée)."))
     }
 
     pub fn running(&self) -> bool {

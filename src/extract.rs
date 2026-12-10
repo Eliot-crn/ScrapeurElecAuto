@@ -21,7 +21,7 @@ struct VehData {
 
 static VEH: LazyLock<VehData> = LazyLock::new(|| serde_json::from_str(VEH_JSON).expect("vehicles.json"));
 
-pub use crate::bregex::{flex, is_py_word, BRegex as BoundedAlt};
+use crate::bregex::BRegex as BoundedAlt;
 
 static SEP_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"[\s\-]+").unwrap());
 
@@ -47,6 +47,7 @@ pub fn display_model(canon: &str) -> String {
     out.join(" ")
 }
 
+#[allow(dead_code)] // conservé pour les tests et la parité avec la version Python
 pub struct MakeEntry {
     pub name: String,
     pub models: Vec<(String, bool)>,

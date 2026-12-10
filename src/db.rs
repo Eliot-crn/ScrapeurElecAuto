@@ -386,6 +386,7 @@ impl Drop for Db {
     }
 }
 
+#[allow(dead_code)] // conservé pour les tests et la parité avec la version Python
 #[derive(Debug, Clone)]
 pub struct QueueItem {
     pub id: i64,

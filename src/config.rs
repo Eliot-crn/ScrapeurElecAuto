@@ -184,20 +184,18 @@ pub fn write_config(cfg: &Map<String, Value>) -> std::io::Result<()> {
     std::fs::rename(&tmp, config_file())
 }
 
-/// Dossier des données choisi (variable AFS_DATA_DIR, sinon config.json, sinon dossier par défaut).
-pub fn configured_data_dir() -> PathBuf {
-    if let Some(d) = env_dir("AFS_DATA_DIR") {
-        return d;
-    }
-    match read_config().get("data_dir").and_then(|v| v.as_str()) {
-        Some(s) if !s.trim().is_empty() => PathBuf::from(s.trim()),
-        _ => default_data_dir(),
-    }
-}
-
 pub fn save_data_dir(path: &Path) -> std::io::Result<()> {
     let mut cfg = read_config();
     cfg.insert("data_dir".into(), Value::from(path.to_string_lossy().to_string()));
+    write_config(&cfg)
+}
+
+/// Revient au dossier des données par défaut (le choix enregistré est oublié).
+pub fn clear_data_dir() -> std::io::Result<()> {
+    let mut cfg = read_config();
+    if cfg.remove("data_dir").is_none() && !config_file().exists() {
+        return Ok(());
+    }
     write_config(&cfg)
 }
 
