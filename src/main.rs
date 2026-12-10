@@ -13,9 +13,11 @@ mod db;
 mod extract;
 mod glossary;
 mod ingest;
+mod instance;
 mod langdetect;
 mod search;
 mod server;
+mod setup;
 mod state;
 mod stem;
 mod textnorm;
@@ -25,8 +27,6 @@ mod winapi;
 #[cfg(test)]
 mod difftest;
 
-use std::io::{Read, Write};
-use std::net::{SocketAddr, TcpStream};
 use std::path::PathBuf;
 use std::sync::atomic::Ordering;
 use std::sync::Arc;
@@ -50,7 +50,14 @@ const USAGE: &str = "AutoForum Search — options :
   --port N            port d'écoute local (par défaut 5180, ou le suivant libre)
   --no-browser        ne pas ouvrir l'interface dans le navigateur
   --no-idle-exit      ne pas se fermer quand plus aucune fenêtre n'est ouverte
-  --version           afficher la version";
+  --version           afficher la version
+
+Commandes d'installation (résultat affiché, ou écrit avec --out FICHIER) :
+  --check-system            vérifier que ce poste peut faire tourner l'application
+  --check-data-dir CHEMIN   vérifier un dossier des données
+  --get-data-dir            afficher le dossier des données enregistré
+  --set-data-dir CHEMIN     enregistrer le dossier des données (« local » : dossier de ce poste)
+  --quit                    fermer l'application ouverte";
 
 fn parse_args() -> Result<Args, String> {
     let mut a = Args { port: None, no_browser: false, no_idle_exit: false, data_dir: None };
@@ -73,10 +80,14 @@ fn parse_args() -> Result<Args, String> {
             "--no-browser" => a.no_browser = true,
             "--no-idle-exit" => a.no_idle_exit = true,
             "--version" | "-V" => {
+                #[cfg(windows)]
+                winapi::attach_parent_console();
                 println!("{APP_NAME} {VERSION}");
                 std::process::exit(0);
             }
             "--help" | "-h" | "/?" => {
+                #[cfg(windows)]
+                winapi::attach_parent_console();
                 println!("{USAGE}");
                 std::process::exit(0);
             }
@@ -98,44 +109,19 @@ fn fatal(msg: &str) -> ! {
 
 // ------------------------------------------------------------------------------ instance unique
 
-fn instance_file() -> PathBuf {
-    config::local_dir().join("instance.json")
-}
-
-/// Une instance de l'application répond-elle sur ce port ?
-fn ping_instance(port: u16) -> bool {
-    let addr = SocketAddr::from(([127, 0, 0, 1], port));
-    let Ok(mut s) = TcpStream::connect_timeout(&addr, Duration::from_millis(800)) else { return false };
-    let _ = s.set_read_timeout(Some(Duration::from_secs(3)));
-    let _ = s.set_write_timeout(Some(Duration::from_secs(2)));
-    if write!(s, "GET /api/ping HTTP/1.0\r\nHost: 127.0.0.1:{port}\r\nConnection: close\r\n\r\n").is_err() {
-        return false;
-    }
-    let mut buf = String::new();
-    let _ = s.take(64 * 1024).read_to_string(&mut buf);
-    buf.contains(&format!("\"app\":\"{APP_NAME}\""))
-}
-
-fn running_instance_port() -> Option<u16> {
-    let txt = std::fs::read_to_string(instance_file()).ok()?;
-    let v: serde_json::Value = serde_json::from_str(&txt).ok()?;
-    let port = u16::try_from(v.get("port")?.as_u64()?).ok()?;
-    ping_instance(port).then_some(port)
-}
-
 /// Si l'application tourne déjà, ouvre simplement une fenêtre sur elle et termine ce processus.
 fn hand_over_to_running_instance(open_browser: bool) {
     #[cfg(windows)]
     let first = winapi::first_instance("Local\\AutoForumSearch-Instance");
     #[cfg(not(windows))]
     let first = true;
-    let mut port = running_instance_port();
+    let mut port = instance::running_instance_port();
     if port.is_none() && !first {
         // l'autre instance est en train de démarrer : on lui laisse quelques secondes
         let t0 = Instant::now();
         while port.is_none() && t0.elapsed() < Duration::from_secs(15) {
             std::thread::sleep(Duration::from_millis(300));
-            port = running_instance_port();
+            port = instance::running_instance_port();
         }
         if port.is_none() {
             fatal(
@@ -194,6 +180,10 @@ fn bind(port: u16, fixed: bool) -> Option<(tiny_http::Server, u16)> {
 }
 
 fn main() {
+    // commandes utilisées par l'installateur (vérification du poste, dossier des données, fermeture)
+    if let Some(code) = setup::run_from_args() {
+        std::process::exit(code);
+    }
     let args = parse_args().unwrap_or_else(|e| {
         eprintln!("{e}");
         std::process::exit(2);
@@ -215,11 +205,7 @@ fn main() {
         fatal("Impossible d'ouvrir le serveur local : aucun port disponible (5180 à 5199).");
     };
     let url = format!("http://127.0.0.1:{port}/");
-    let _ = std::fs::create_dir_all(config::local_dir());
-    let _ = std::fs::write(
-        instance_file(),
-        serde_json::json!({"port": port, "pid": std::process::id(), "url": url, "version": VERSION}).to_string(),
-    );
+    instance::write_instance(port, &url);
     applog::info(&format!("Serveur local : {url}"));
     println!("{APP_NAME} {VERSION} — {url}");
 
@@ -267,16 +253,7 @@ fn main() {
         }
     }
     app.shutdown();
-    if running_instance_file_is_ours(port) {
-        let _ = std::fs::remove_file(instance_file());
-    }
+    instance::remove_instance_if_ours(port);
     applog::info("Application fermée.");
     std::process::exit(0);
-}
-
-fn running_instance_file_is_ours(port: u16) -> bool {
-    std::fs::read_to_string(instance_file())
-        .ok()
-        .and_then(|t| serde_json::from_str::<serde_json::Value>(&t).ok())
-        .is_some_and(|v| v.get("pid").and_then(|p| p.as_u64()) == Some(std::process::id() as u64) && v.get("port").and_then(|p| p.as_u64()) == Some(port as u64))
 }

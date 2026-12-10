@@ -1178,6 +1178,7 @@
     ping();
     setInterval(ping, 20000);
     const bye = () => {
+      if (S.quitting) return; // application déjà fermée
       try {
         fetch("/api/bye", { method: "POST", keepalive: true, headers: { "X-AFS": "1", "Content-Type": "application/json" }, body: JSON.stringify({ c: CID }) });
       } catch (e) { /* ignore */ }

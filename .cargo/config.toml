@@ -1,0 +1,4 @@
+# Programme autonome sous Windows : la bibliothèque d'exécution C est intégrée à l'exécutable, aucun
+# « Visual C++ Redistributable » n'est nécessaire sur les postes (compilation MSVC ; la cible GNU l'est déjà).
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

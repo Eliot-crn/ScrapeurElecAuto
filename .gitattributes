@@ -1,0 +1,5 @@
+# Les scripts Windows gardent leurs fins de ligne CRLF
+*.bat text eol=crlf
+*.ico binary
+*.bmp binary
+*.png binary

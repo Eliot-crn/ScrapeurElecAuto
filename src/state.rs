@@ -254,76 +254,86 @@ impl App {
 
     /// Vérifie un dossier proposé par l'utilisateur (sans rien modifier).
     pub fn check(&self, raw: &str) -> Value {
-        let p = match clean_path(raw) {
-            Ok(p) => p,
-            Err(e) => return json!({"ok": false, "path": raw.trim(), "error": e, "warnings": []}),
-        };
-        let current = read(&self.dir);
-        let mut out = json!({
-            "ok": false, "path": display(&p), "exists": false, "db_exists": false, "db": Value::Null,
-            "writable": false, "network": config::is_network_path(&p), "unc": unc_of(&p),
-            "same": same_path(&p, &current) && read(&self.services).is_some(),
-            "error": Value::Null, "warnings": [],
-        });
-        let mut warnings: Vec<String> = Vec::new();
-        let exists = p.is_dir();
-        out["exists"] = json!(exists);
-        let err = if !exists && p.exists() {
-            Some("Ce chemin désigne un fichier et non un dossier.".to_string())
-        } else if !exists && existing_ancestor(&p).is_none() {
-            Some("Dossier introuvable : vérifiez le chemin et que le disque réseau est bien connecté sur ce poste.".into())
-        } else {
-            match test_writable(&p) {
-                Ok(()) => {
-                    out["writable"] = json!(true);
-                    None
-                }
-                Err(e) => Some(format!(
-                    "Impossible d'écrire dans ce dossier ({e}) : la base doit pouvoir y être modifiée par ce poste."
-                )),
-            }
-        };
-        let file = p.join(DB_FILE);
-        if exists && file.is_file() {
-            out["db_exists"] = json!(true);
-            match peek_db(&file) {
-                Ok(info) => out["db"] = info,
-                Err(e) => {
-                    out["error"] = json!(format!("Le fichier {DB_FILE} de ce dossier n'est pas une base AutoForum lisible : {e}"));
-                    out["warnings"] = json!(warnings);
-                    return out;
-                }
-            }
+        let mut out = check_dir(raw);
+        if let Some(p) = out.get("exists").and(out["path"].as_str()).map(PathBuf::from) {
+            out["same"] = json!(same_path(&p, &read(&self.dir)) && read(&self.services).is_some());
         }
-        if let Some(e) = err {
-            out["error"] = json!(e);
-        } else {
-            out["ok"] = json!(true);
-        }
-        let letter_drive = !display(&p).starts_with("\\\\");
-        if out["unc"].is_string() {
-            warnings.push(
-                "Ce dossier est sur une lettre de lecteur réseau : sur les autres postes, la lettre peut être \
-                 différente. Le chemin réseau complet est conseillé."
-                    .into(),
-            );
-        } else if config::is_network_path(&p) && letter_drive {
-            warnings.push(
-                "Ce dossier est sur une lettre de lecteur réseau : vérifiez que les autres postes utilisent la même \
-                 lettre, ou saisissez le chemin réseau complet (\\\\serveur\\partage\\…)."
-                    .into(),
-            );
-        } else if !config::is_network_path(&p) && out["ok"] == json!(true) {
-            warnings.push(
-                "Ce dossier est sur un disque de ce poste : les autres postes n'y auront pas accès (sauf s'il est \
-                 partagé sur le réseau)."
-                    .into(),
-            );
-        }
-        out["warnings"] = json!(warnings);
         out
     }
+}
 
+/// Vérifie un dossier des données proposé, sans rien modifier : chemin complet, dossier accessible (ou à créer
+/// sous un dossier existant), droit d'écriture, base existante lisible, lecteur réseau.
+pub fn check_dir(raw: &str) -> Value {
+    let p = match clean_path(raw) {
+        Ok(p) => p,
+        Err(e) => return json!({"ok": false, "path": raw.trim(), "error": e, "warnings": []}),
+    };
+    let mut out = json!({
+        "ok": false, "path": display(&p), "exists": false, "db_exists": false, "db": Value::Null,
+        "writable": false, "network": config::is_network_path(&p), "unc": unc_of(&p), "same": false,
+        "error": Value::Null, "warnings": [],
+    });
+    let mut warnings: Vec<String> = Vec::new();
+    let exists = p.is_dir();
+    out["exists"] = json!(exists);
+    let err = if !exists && p.exists() {
+        Some("Ce chemin désigne un fichier et non un dossier.".to_string())
+    } else if !exists && existing_ancestor(&p).is_none() {
+        Some("Dossier introuvable : vérifiez le chemin et que le disque réseau est bien connecté sur ce poste.".into())
+    } else {
+        match test_writable(&p) {
+            Ok(()) => {
+                out["writable"] = json!(true);
+                None
+            }
+            Err(e) => Some(format!(
+                "Impossible d'écrire dans ce dossier ({e}) : la base doit pouvoir y être modifiée par ce poste."
+            )),
+        }
+    };
+    let file = p.join(DB_FILE);
+    if exists && file.is_file() {
+        out["db_exists"] = json!(true);
+        match peek_db(&file) {
+            Ok(info) => out["db"] = info,
+            Err(e) => {
+                out["error"] = json!(format!("Le fichier {DB_FILE} de ce dossier n'est pas une base AutoForum lisible : {e}"));
+                out["warnings"] = json!(warnings);
+                return out;
+            }
+        }
+    }
+    if let Some(e) = err {
+        out["error"] = json!(e);
+    } else {
+        out["ok"] = json!(true);
+    }
+    let letter_drive = !display(&p).starts_with("\\\\");
+    if out["unc"].is_string() {
+        warnings.push(
+            "Ce dossier est sur une lettre de lecteur réseau : sur les autres postes, la lettre peut être \
+             différente. Le chemin réseau complet est conseillé."
+                .into(),
+        );
+    } else if config::is_network_path(&p) && letter_drive {
+        warnings.push(
+            "Ce dossier est sur une lettre de lecteur réseau : vérifiez que les autres postes utilisent la même \
+             lettre, ou saisissez le chemin réseau complet (\\\\serveur\\partage\\…)."
+                .into(),
+        );
+    } else if !config::is_network_path(&p) && out["ok"] == json!(true) {
+        warnings.push(
+            "Ce dossier est sur un disque de ce poste : les autres postes n'y auront pas accès (sauf s'il est \
+             partagé sur le réseau)."
+                .into(),
+        );
+    }
+    out["warnings"] = json!(warnings);
+    out
+}
+
+impl App {
     /// Change de dossier des données. `mode` : use (base existante), create (base neuve), copy (copie de la base
     /// actuelle), default (dossier local par défaut).
     pub fn switch(&self, raw: &str, mode: &str) -> Result<Value, (u16, String)> {
@@ -546,7 +556,7 @@ fn existing_ancestor(p: &Path) -> Option<&Path> {
 }
 
 /// Le dossier (existant, ou à créer sous un dossier existant) accepte-t-il l'écriture ? Ne laisse aucune trace.
-fn test_writable(dir: &Path) -> Result<(), String> {
+pub fn test_writable(dir: &Path) -> Result<(), String> {
     // dossiers à créer pour le test, du plus profond au moins profond
     let missing: Vec<PathBuf> = dir.ancestors().take_while(|a| !a.is_dir()).map(Path::to_path_buf).collect();
     if !missing.is_empty() {

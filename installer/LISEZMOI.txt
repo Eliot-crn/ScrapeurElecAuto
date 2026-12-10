@@ -1,0 +1,59 @@
+AutoForum Search
+================
+
+Moteur de recherche local pour les forums d'électronique et de réparation automobile.
+L'application rassemble les messages des forums que vous lui indiquez et vous permet d'y chercher
+un mot ou une phrase, quelle que soit la langue du forum (traduction automatique en français).
+
+
+Démarrer
+--------
+Lancez « AutoForum Search » depuis le menu Démarrer ou le Bureau. L'interface s'ouvre dans sa propre
+fenêtre (Microsoft Edge). L'application se ferme d'elle-même quand vous fermez cette fenêtre, ou avec
+le bouton « Quitter ».
+
+  - Sites    : ajoutez les forums à collecter (adresse, et compte si le forum en demande un).
+  - MAJ      : relance la collecte de tous les sites pour mettre la base à jour.
+  - Données  : emplacement de la base (dossier local ou disque réseau partagé).
+  - Aide     : mode d'emploi détaillé.
+
+
+Base partagée sur un disque réseau
+----------------------------------
+Pour que plusieurs postes partagent la même base :
+  1. créez un dossier sur le partage réseau, par exemple \\serveur\partage\AutoForum ;
+  2. sur chaque poste, indiquez ce dossier à l'installation, ou plus tard avec le bouton « Données ».
+
+Préférez le chemin réseau complet (\\serveur\partage\...) à une lettre de lecteur (Z:\...), qui peut
+changer d'un poste à l'autre. Une seule mise à jour (MAJ) peut tourner à la fois sur une base partagée :
+les autres postes en sont informés.
+
+Si le disque réseau n'est pas accessible au démarrage, un bandeau l'indique : reconnectez le lecteur
+puis cliquez sur « Réessayer ».
+
+
+Sécurité
+--------
+La base (autoforum.db) contient les identifiants des forums que vous y avez saisis. Limitez l'accès
+au dossier partagé aux seules personnes qui utilisent l'application, et ne transmettez pas ce fichier.
+
+
+Fichiers sur ce poste
+---------------------
+  Programme : %LOCALAPPDATA%\Programs\AutoForumSearch
+  Réglages  : %APPDATA%\AutoForumSearch\config.json (dossier des données choisi)
+  Journal   : %LOCALAPPDATA%\AutoForumSearch\autoforum.log
+  Base locale (si aucun dossier réseau n'est choisi) : %LOCALAPPDATA%\AutoForumSearch\data
+
+
+Désinstallation
+---------------
+Paramètres Windows > Applications > AutoForum Search > Désinstaller.
+La base partagée sur le réseau n'est jamais supprimée.
+
+
+Installation silencieuse (administrateurs)
+------------------------------------------
+  AutoForumSearch-Setup.exe /S /DATADIR=\\serveur\partage\AutoForum
+Options : /DATADIR=local (dossier de ce poste), /NODESKTOP (pas de raccourci sur le Bureau),
+/D=C:\chemin\d'installation (à placer en dernier).

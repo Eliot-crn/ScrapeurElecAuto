@@ -9,10 +9,14 @@ use std::path::{Path, PathBuf};
 use raw_window_handle::{
     DisplayHandle, HandleError, HasDisplayHandle, HasWindowHandle, RawWindowHandle, Win32WindowHandle, WindowHandle,
 };
-use windows_sys::Win32::Foundation::{GetLastError, ERROR_ALREADY_EXISTS, ERROR_MORE_DATA, NO_ERROR};
+use windows_sys::Win32::Foundation::{
+    CloseHandle, GetLastError, ERROR_ALREADY_EXISTS, ERROR_MORE_DATA, ERROR_SUCCESS, NO_ERROR, WAIT_OBJECT_0,
+};
+use windows_sys::Win32::System::Console::{AttachConsole, GetStdHandle, ATTACH_PARENT_PROCESS, STD_OUTPUT_HANDLE};
+use windows_sys::Win32::System::Registry::{RegGetValueW, HKEY, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, RRF_RT_REG_SZ};
 use windows_sys::Win32::NetworkManagement::WNet::{WNetGetUniversalNameW, UNIVERSAL_NAME_INFOW, UNIVERSAL_NAME_INFO_LEVEL};
 use windows_sys::Win32::Storage::FileSystem::GetDriveTypeW;
-use windows_sys::Win32::System::Threading::CreateMutexW;
+use windows_sys::Win32::System::Threading::{CreateMutexW, OpenProcess, WaitForSingleObject, PROCESS_SYNCHRONIZE};
 use windows_sys::Win32::UI::Shell::ShellExecuteW;
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     GetForegroundWindow, MessageBoxW, MB_ICONERROR, MB_ICONINFORMATION, MB_OK, MB_SETFOREGROUND, MB_TOPMOST,
@@ -143,4 +147,92 @@ pub fn pick_folder(initial: Option<&Path>) -> Option<PathBuf> {
         d = d.set_parent(&Owner(h));
     }
     d.pick_folder()
+}
+
+/// Attend la fin d'un processus (fermeture de l'application ouverte avant une mise à jour du programme).
+pub fn wait_process_exit(pid: u32, timeout_ms: u32) -> bool {
+    unsafe {
+        let h = OpenProcess(PROCESS_SYNCHRONIZE, 0, pid);
+        if h.is_null() {
+            return true; // processus déjà terminé
+        }
+        let r = WaitForSingleObject(h, timeout_ms);
+        CloseHandle(h);
+        r == WAIT_OBJECT_0
+    }
+}
+
+/// Lancé depuis une invite de commandes : affiche les résultats dans sa console (programme sans console propre).
+pub fn attach_parent_console() {
+    unsafe {
+        let h = GetStdHandle(STD_OUTPUT_HANDLE);
+        if h.is_null() || h as isize == -1 {
+            AttachConsole(ATTACH_PARENT_PROCESS);
+        }
+    }
+}
+
+fn reg_string(root: HKEY, subkey: &str, value: &str) -> Option<String> {
+    let k = wide(OsStr::new(subkey));
+    let v = wide(OsStr::new(value));
+    let mut size: u32 = 0;
+    let r = unsafe {
+        RegGetValueW(root, k.as_ptr(), v.as_ptr(), RRF_RT_REG_SZ, std::ptr::null_mut(), std::ptr::null_mut(), &mut size)
+    };
+    if r != ERROR_SUCCESS || size == 0 {
+        return None;
+    }
+    let mut buf = vec![0u16; (size as usize).div_ceil(2) + 1];
+    let mut len = (buf.len() * 2) as u32;
+    let r = unsafe {
+        RegGetValueW(root, k.as_ptr(), v.as_ptr(), RRF_RT_REG_SZ, std::ptr::null_mut(), buf.as_mut_ptr().cast(), &mut len)
+    };
+    if r != ERROR_SUCCESS {
+        return None;
+    }
+    let n = buf.iter().position(|&c| c == 0).unwrap_or(buf.len());
+    Some(String::from_utf16_lossy(&buf[..n]).trim().to_string()).filter(|s| !s.is_empty())
+}
+
+/// Nom lisible de la version de Windows (« Windows 11 Pro (23H2, build 22631) ») et numéro de build.
+pub fn os_description() -> (String, u32) {
+    const KEY: &str = r"SOFTWARE\Microsoft\Windows NT\CurrentVersion";
+    let product = reg_string(HKEY_LOCAL_MACHINE, KEY, "ProductName").unwrap_or_else(|| "Windows".into());
+    let build: u32 = reg_string(HKEY_LOCAL_MACHINE, KEY, "CurrentBuild").and_then(|b| b.parse().ok()).unwrap_or(0);
+    // ProductName indique encore « Windows 10 » sous Windows 11 : le numéro de build fait foi
+    let name = if build >= 22000 && product.contains("Windows 10") { product.replace("Windows 10", "Windows 11") } else { product };
+    let mut details = Vec::new();
+    if let Some(v) = reg_string(HKEY_LOCAL_MACHINE, KEY, "DisplayVersion") {
+        details.push(v);
+    }
+    if build != 0 {
+        details.push(format!("build {build}"));
+    }
+    let text = if details.is_empty() { name } else { format!("{name} ({})", details.join(", ")) };
+    (text, build)
+}
+
+/// Navigateur par défaut de l'utilisateur (pour les adresses https), d'après son identifiant d'association
+/// (chaîne vide si son nom n'est pas reconnu).
+pub fn default_browser() -> Option<String> {
+    let prog = reg_string(
+        HKEY_CURRENT_USER,
+        r"Software\Microsoft\Windows\Shell\Associations\UrlAssociations\https\UserChoice",
+        "ProgId",
+    )?;
+    let p = prog.to_lowercase();
+    let name = [
+        ("msedge", "Microsoft Edge"),
+        ("chrome", "Google Chrome"),
+        ("firefox", "Mozilla Firefox"),
+        ("brave", "Brave"),
+        ("opera", "Opera"),
+        ("vivaldi", "Vivaldi"),
+        ("ie.http", "Internet Explorer"),
+    ]
+    .iter()
+    .find(|(k, _)| p.starts_with(k))
+    .map(|(_, n)| n.to_string());
+    // identifiant inconnu : navigateur présent, mais sans nom lisible
+    Some(name.unwrap_or_default())
 }
