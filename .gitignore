@@ -1,0 +1,19 @@
+# Compilation Rust
+/target/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Bases de données (elles contiennent les identifiants des forums en clair) et journaux
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.log
+
+# Livrables générés (installateur, archives)
+/dist/

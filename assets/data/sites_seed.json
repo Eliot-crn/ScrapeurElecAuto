@@ -1,0 +1,1034 @@
+[
+ {
+  "name": "Tlemcen Electronic",
+  "url": "https://www.tlemcen-electronic.com/forum/",
+  "lang": "fr",
+  "category": "ECU / Reprog / Immo / Clés",
+  "engine": "auto",
+  "access": "cloudflare",
+  "access_notes": "Protégé par Cloudflare (constaté) : la collecte automatique risque d'être refusée (l'application l'indique sans contourner la protection). Inscription gratuite pour certaines sections. Contenu en français et en arabe.",
+  "verified": "testé"
+ },
+ {
+  "name": "MHH Auto",
+  "url": "https://mhhauto.com/",
+  "lang": "en",
+  "category": "ECU / Reprog / Immo / Clés",
+  "engine": "mybb",
+  "access": "cloudflare",
+  "access_notes": "Protégé par Cloudflare (constaté) : la collecte automatique risque d'être refusée. Compte gratuit nécessaire pour le contenu caché et les téléchargements ; sections VIP payantes.",
+  "verified": "testé"
+ },
+ {
+  "name": "Digital Kaos – The Garage",
+  "url": "https://www.digital-kaos.co.uk/forums/the-garage",
+  "lang": "en",
+  "category": "ECU / Reprog / Immo / Clés",
+  "engine": "vbulletin",
+  "access": "compte",
+  "access_notes": "vBulletin 6 (constaté). Listes de sujets publiques, mais contenu des sujets réservé aux membres connectés : sans compte, seuls les titres sont indexés.",
+  "verified": "testé",
+  "include": "/forums/the-garage"
+ },
+ {
+  "name": "ECU Connections",
+  "url": "https://www.ecuconnections.com/forum/",
+  "lang": "en",
+  "category": "ECU / Reprog / Immo / Clés",
+  "engine": "phpbb",
+  "access": "compte",
+  "access_notes": "Forum pro de reprogrammation ; certaines sections réservées aux membres ou abonnés.",
+  "verified": "connu"
+ },
+ {
+  "name": "ECUEdit",
+  "url": "https://www.ecuedit.com/",
+  "lang": "en",
+  "category": "ECU / Reprog / Immo / Clés",
+  "engine": "auto",
+  "access": "compte",
+  "access_notes": "Tuning ECU ; fichiers et téléchargements réservés aux membres.",
+  "verified": "connu"
+ },
+ {
+  "name": "HP Tuners Forum",
+  "url": "https://forum.hptuners.com/",
+  "lang": "en",
+  "category": "ECU / Reprog / Immo / Clés",
+  "engine": "vbulletin",
+  "access": "libre",
+  "access_notes": "Reprogrammation (surtout véhicules US).",
+  "verified": "web"
+ },
+ {
+  "name": "EFILive Forum",
+  "url": "https://forum.efilive.com/",
+  "lang": "en",
+  "category": "ECU / Reprog / Immo / Clés",
+  "engine": "vbulletin",
+  "access": "libre",
+  "access_notes": "Reprogrammation GM / Cummins / Duramax.",
+  "verified": "connu"
+ },
+ {
+  "name": "RomRaider Forum",
+  "url": "https://www.romraider.com/forum/",
+  "lang": "en",
+  "category": "ECU / Reprog / Immo / Clés",
+  "engine": "phpbb",
+  "access": "libre",
+  "access_notes": "ECU Subaru (open source).",
+  "verified": "connu"
+ },
+ {
+  "name": "TunerPro Forum",
+  "url": "https://www.tunerpro.net/forum3/",
+  "lang": "en",
+  "category": "ECU / Reprog / Immo / Clés",
+  "engine": "phpbb",
+  "access": "libre",
+  "access_notes": "Édition de cartographies, définitions XDF.",
+  "verified": "web"
+ },
+ {
+  "name": "HP Academy Forum",
+  "url": "https://www.hpacademy.com/forum/",
+  "lang": "en",
+  "category": "ECU / Reprog / Immo / Clés",
+  "engine": "auto",
+  "access": "libre",
+  "access_notes": "Lecture libre ; participation réservée aux membres (cours payants).",
+  "verified": "web"
+ },
+ {
+  "name": "ChipTuner.ru",
+  "url": "https://chiptuner.ru/forum/",
+  "lang": "ru",
+  "category": "ECU / Reprog / Immo / Clés",
+  "engine": "vbulletin",
+  "access": "compte",
+  "access_notes": "Forum russe de chiptuning ; certaines sections exigent un compte.",
+  "verified": "web"
+ },
+ {
+  "name": "Reddit r/ECU_Tuning",
+  "url": "https://www.reddit.com/r/ECU_Tuning/",
+  "lang": "en",
+  "category": "ECU / Reprog / Immo / Clés",
+  "engine": "reddit",
+  "access": "api",
+  "access_notes": "Lu via l'API JSON publique de Reddit (débit limité).",
+  "verified": "web"
+ },
+ {
+  "name": "Reddit r/CarHacking",
+  "url": "https://www.reddit.com/r/CarHacking/",
+  "lang": "en",
+  "category": "ECU / Reprog / Immo / Clés",
+  "engine": "reddit",
+  "access": "api",
+  "access_notes": "CAN bus, OBD, rétro-ingénierie. API JSON publique (débit limité).",
+  "verified": "connu"
+ },
+ {
+  "name": "Lock Picking 101 – Automobile & programmateurs de clés",
+  "url": "https://www.lockpicking101.com/",
+  "lang": "en",
+  "category": "ECU / Reprog / Immo / Clés",
+  "engine": "phpbb",
+  "access": "libre",
+  "access_notes": "Serrurerie : sections « Automotive Entry & Tools » et « Key Machines & Programmers ».",
+  "verified": "web"
+ },
+ {
+  "name": "EvolutionM – ECUFlash / tuning",
+  "url": "https://www.evolutionm.net/forums/",
+  "lang": "en",
+  "category": "ECU / Reprog / Immo / Clés",
+  "engine": "vbulletin",
+  "access": "libre",
+  "access_notes": "Mitsubishi, ECUFlash, logs.",
+  "verified": "connu"
+ },
+ {
+  "name": "MSExtra (MegaSquirt)",
+  "url": "https://www.msextra.com/forums/",
+  "lang": "en",
+  "category": "ECU open source / EFI / VE",
+  "engine": "phpbb",
+  "access": "libre",
+  "access_notes": "Gestion moteur programmable MegaSquirt/MS3.",
+  "verified": "web"
+ },
+ {
+  "name": "rusEFI Forum",
+  "url": "https://rusefi.com/forum/",
+  "lang": "en",
+  "category": "ECU open source / EFI / VE",
+  "engine": "phpbb",
+  "access": "libre",
+  "access_notes": "ECU open source rusEFI.",
+  "verified": "web"
+ },
+ {
+  "name": "Speeduino Forum",
+  "url": "https://speeduino.com/forum/",
+  "lang": "en",
+  "category": "ECU open source / EFI / VE",
+  "engine": "phpbb",
+  "access": "libre",
+  "access_notes": "ECU open source Speeduino.",
+  "verified": "connu"
+ },
+ {
+  "name": "Link ECU Forums",
+  "url": "https://forums.linkecu.com/",
+  "lang": "en",
+  "category": "ECU open source / EFI / VE",
+  "engine": "ips",
+  "access": "libre",
+  "access_notes": "Gestion moteur Link (standalone).",
+  "verified": "connu"
+ },
+ {
+  "name": "OpenInverter Forum",
+  "url": "https://openinverter.org/forum/",
+  "lang": "en",
+  "category": "ECU open source / EFI / VE",
+  "engine": "phpbb",
+  "access": "libre",
+  "access_notes": "Électronique de puissance VE, onduleurs, BMS, CAN.",
+  "verified": "connu"
+ },
+ {
+  "name": "DIY Electric Car",
+  "url": "https://www.diyelectriccar.com/forums/",
+  "lang": "en",
+  "category": "ECU open source / EFI / VE",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "Conversions et électronique de véhicules électriques.",
+  "verified": "connu"
+ },
+ {
+  "name": "HybridZ",
+  "url": "https://forums.hybridz.org/",
+  "lang": "en",
+  "category": "ECU open source / EFI / VE",
+  "engine": "ips",
+  "access": "libre",
+  "access_notes": "Swaps moteur, gestion EFI.",
+  "verified": "web"
+ },
+ {
+  "name": "Bevolt – communauté (ex-forums Automobile Propre)",
+  "url": "https://www.bevolt.com/fr-fr/communaute/",
+  "lang": "fr",
+  "category": "ECU open source / EFI / VE",
+  "engine": "auto",
+  "access": "libre",
+  "access_notes": "Véhicules électriques et hybrides (les forums Automobile Propre redirigent ici).",
+  "verified": "testé"
+ },
+ {
+  "name": "Diagnostic Network (diag.net)",
+  "url": "https://diag.net/",
+  "lang": "en",
+  "category": "Diagnostic pro & outils",
+  "engine": "auto",
+  "access": "pro",
+  "access_notes": "Réseau de techniciens : inscription réservée aux professionnels, une partie des discussions est visible publiquement.",
+  "verified": "web"
+ },
+ {
+  "name": "iATN – International Automotive Technicians Network",
+  "url": "https://www.iatn.net/forums",
+  "lang": "en",
+  "category": "Diagnostic pro & outils",
+  "engine": "auto",
+  "access": "pro",
+  "access_notes": "Adhésion professionnelle requise (payante pour l'accès complet). Forums VL et PL/flottes.",
+  "verified": "web"
+ },
+ {
+  "name": "PicoScope Automotive – Forum",
+  "url": "https://www.picoauto.com/support/",
+  "lang": "en",
+  "category": "Diagnostic pro & outils",
+  "engine": "phpbb",
+  "access": "libre",
+  "access_notes": "Diagnostic à l'oscilloscope, études de cas, bibliothèque de signaux.",
+  "verified": "web"
+ },
+ {
+  "name": "Diesel Laptops Community",
+  "url": "https://www.diesellaptops.com/community/forums",
+  "lang": "en",
+  "category": "Diagnostic pro & outils",
+  "engine": "auto",
+  "access": "compte",
+  "access_notes": "Diag poids lourds : Jaltest, TEXA, Cummins Insite, Detroit DiagnosticLink.",
+  "verified": "web"
+ },
+ {
+  "name": "Ross-Tech Forums (VCDS)",
+  "url": "https://forums.ross-tech.com/",
+  "lang": "en",
+  "category": "Diagnostic pro & outils",
+  "engine": "auto",
+  "access": "libre",
+  "access_notes": "Diagnostic et codage VAG avec VCDS.",
+  "verified": "web"
+ },
+ {
+  "name": "OBDeleven Forum",
+  "url": "https://forum.obdeleven.com/",
+  "lang": "en",
+  "category": "Diagnostic pro & outils",
+  "engine": "auto",
+  "access": "libre",
+  "access_notes": "Codage VAG / BMW / Toyota avec OBDeleven.",
+  "verified": "web"
+ },
+ {
+  "name": "FORScan Forum",
+  "url": "https://forscan.org/forum/",
+  "lang": "en",
+  "category": "Diagnostic pro & outils",
+  "engine": "phpbb",
+  "access": "libre",
+  "access_notes": "Diagnostic et configuration Ford / Mazda.",
+  "verified": "connu"
+ },
+ {
+  "name": "Briskoda – Diagnostics & VCDS",
+  "url": "https://www.briskoda.net/forums/forum/23-diagnostics-vcds/",
+  "lang": "en",
+  "category": "Diagnostic pro & outils",
+  "engine": "ips",
+  "access": "libre",
+  "access_notes": "Section diagnostic du forum Skoda UK.",
+  "verified": "web"
+ },
+ {
+  "name": "Team-BHP – Technical Stuff",
+  "url": "https://www.team-bhp.com/forum/technical-stuff/",
+  "lang": "en",
+  "category": "Diagnostic pro & outils",
+  "engine": "vbulletin",
+  "access": "libre",
+  "access_notes": "Section technique du grand forum indien.",
+  "verified": "web"
+ },
+ {
+  "name": "Mechanics Stack Exchange",
+  "url": "https://mechanics.stackexchange.com/",
+  "lang": "en",
+  "category": "Diagnostic pro & outils",
+  "engine": "stackexchange",
+  "access": "api",
+  "access_notes": "Questions/réponses ; lu via l'API Stack Exchange (quota de 300 requêtes/jour sans clé).",
+  "verified": "connu"
+ },
+ {
+  "name": "2CarPros – Questions",
+  "url": "https://www.2carpros.com/questions/all",
+  "lang": "en",
+  "category": "Entraide réparation",
+  "engine": "auto",
+  "access": "libre",
+  "access_notes": "Questions/réponses de réparation par marque et modèle.",
+  "verified": "web"
+ },
+ {
+  "name": "Car Talk Community",
+  "url": "https://community.cartalk.com/",
+  "lang": "en",
+  "category": "Entraide réparation",
+  "engine": "discourse",
+  "access": "libre",
+  "access_notes": "Discourse : lu via l'API JSON publique.",
+  "verified": "testé"
+ },
+ {
+  "name": "Reddit r/MechanicAdvice",
+  "url": "https://www.reddit.com/r/MechanicAdvice/",
+  "lang": "en",
+  "category": "Entraide réparation",
+  "engine": "reddit",
+  "access": "api",
+  "access_notes": "API JSON publique (débit limité).",
+  "verified": "connu"
+ },
+ {
+  "name": "Reddit r/AskMechanics",
+  "url": "https://www.reddit.com/r/AskMechanics/",
+  "lang": "en",
+  "category": "Entraide réparation",
+  "engine": "reddit",
+  "access": "api",
+  "access_notes": "API JSON publique (débit limité).",
+  "verified": "connu"
+ },
+ {
+  "name": "Reddit r/Cartalk",
+  "url": "https://www.reddit.com/r/Cartalk/",
+  "lang": "en",
+  "category": "Entraide réparation",
+  "engine": "reddit",
+  "access": "api",
+  "access_notes": "API JSON publique (débit limité).",
+  "verified": "connu"
+ },
+ {
+  "name": "Bob Is The Oil Guy",
+  "url": "https://bobistheoilguy.com/forums/",
+  "lang": "en",
+  "category": "Entraide réparation",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "Entretien, huiles, mécanique générale.",
+  "verified": "web"
+ },
+ {
+  "name": "The Garage Journal",
+  "url": "https://www.garagejournal.com/forum/",
+  "lang": "en",
+  "category": "Entraide réparation",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "Atelier, outillage, réparations.",
+  "verified": "connu"
+ },
+ {
+  "name": "Grassroots Motorsports – Forum",
+  "url": "https://grassrootsmotorsports.com/forum/",
+  "lang": "en",
+  "category": "Entraide réparation",
+  "engine": "auto",
+  "access": "libre",
+  "access_notes": "Projets, préparation, diagnostics.",
+  "verified": "web"
+ },
+ {
+  "name": "iFixit Answers – Car and Truck",
+  "url": "https://www.ifixit.com/Answers/Device/Car_and_Truck",
+  "lang": "en",
+  "category": "Entraide réparation",
+  "engine": "auto",
+  "access": "libre",
+  "access_notes": "Questions/réponses de réparation.",
+  "verified": "web"
+ },
+ {
+  "name": "Automotive Forums",
+  "url": "https://www.automotiveforums.com/",
+  "lang": "en",
+  "category": "Entraide réparation",
+  "engine": "vbulletin",
+  "access": "libre",
+  "access_notes": "Forum généraliste d'entraide technique.",
+  "verified": "connu"
+ },
+ {
+  "name": "PakWheels Forums",
+  "url": "https://www.pakwheels.com/forums/",
+  "lang": "en",
+  "category": "Entraide réparation",
+  "engine": "discourse",
+  "access": "libre",
+  "access_notes": "Grand forum pakistanais (mécanique, électricité). Discourse : API JSON.",
+  "verified": "connu"
+ },
+ {
+  "name": "Electro-Tech-Online – Automotive Electronics",
+  "url": "https://www.electro-tech-online.com/forums/automotive-electronics/",
+  "lang": "en",
+  "category": "Électronique (section auto)",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "Section électronique automobile.",
+  "verified": "web",
+  "include": "/forums/automotive-electronics|/threads/"
+ },
+ {
+  "name": "Elektroda.pl – Samochody",
+  "url": "https://www.elektroda.pl/rtvforum/",
+  "lang": "pl",
+  "category": "Électronique (section auto)",
+  "engine": "auto",
+  "access": "libre",
+  "access_notes": "Très grand forum d'électronique polonais : indiquez l'URL de la section « Samochody » comme URL de départ pour ne pas tout indexer.",
+  "verified": "web"
+ },
+ {
+  "name": "Mikrocontroller.net – Fahrzeugelektronik",
+  "url": "https://www.mikrocontroller.net/forum/fahrzeugelektronik",
+  "lang": "de",
+  "category": "Électronique (section auto)",
+  "engine": "auto",
+  "access": "libre",
+  "access_notes": "Électronique embarquée (forum allemand).",
+  "verified": "web",
+  "include": "/forum/fahrzeugelektronik|/topic/"
+ },
+ {
+  "name": "Elektronik-Forum (electronicwerkstatt)",
+  "url": "https://forum.electronicwerkstatt.de/phpBB/",
+  "lang": "de",
+  "category": "Électronique (section auto)",
+  "engine": "phpbb",
+  "access": "libre",
+  "access_notes": "Réparation électronique générale, nombreuses questions auto.",
+  "verified": "web"
+ },
+ {
+  "name": "CyberForum – Автомобильная электроника",
+  "url": "https://www.cyberforum.ru/car-electronics/",
+  "lang": "ru",
+  "category": "Électronique (section auto)",
+  "engine": "vbulletin",
+  "access": "libre",
+  "access_notes": "Section électronique automobile.",
+  "verified": "web",
+  "include": "/car-electronics/"
+ },
+ {
+  "name": "Foros de Electrónica – Autotrónica",
+  "url": "https://www.forosdeelectronica.com/",
+  "lang": "es",
+  "category": "Électronique (section auto)",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "Section « Autotrónica » (électronique automobile).",
+  "verified": "web"
+ },
+ {
+  "name": "Elektrotanya",
+  "url": "https://elektrotanya.com/",
+  "lang": "hu",
+  "category": "Électronique (section auto)",
+  "engine": "auto",
+  "access": "libre",
+  "access_notes": "Schémas et forum de réparation (dont électronique véhicule).",
+  "verified": "web"
+ },
+ {
+  "name": "Futura-Sciences – Électronique",
+  "url": "https://forums.futura-sciences.com/electronique/",
+  "lang": "fr",
+  "category": "Électronique (section auto)",
+  "engine": "vbulletin",
+  "access": "libre",
+  "access_notes": "Forum électronique francophone, nombreux sujets d'électronique auto.",
+  "verified": "connu",
+  "include": "/electronique/"
+ },
+ {
+  "name": "Planète Renault & Dacia – Technique",
+  "url": "https://www.planeterenault.com/forum/",
+  "lang": "fr",
+  "category": "Forums auto francophones",
+  "engine": "phpbb",
+  "access": "libre",
+  "access_notes": "phpBB (constaté). Sections Électronique-Électrique, Mécanique et gamme Dacia.",
+  "verified": "testé",
+  "start_urls": [
+   "https://www.planeterenault.com/forum/technique-electronique-electrique-f18.html",
+   "https://www.planeterenault.com/forum/technique-mecanique-f3.html",
+   "https://www.planeterenault.com/forum/la-gamme-dacia-sandero-duster-jogger-spring-lodgy-dokker-logan-f30.html"
+  ],
+  "include": "(-f18|-f3|-f30)(-\\d+)?\\.html|-t\\d+(-\\d+)?\\.html"
+ },
+ {
+  "name": "Forum Peugeot (Peugeot Addict)",
+  "url": "https://www.forum-peugeot.com/Forum/",
+  "lang": "fr",
+  "category": "Forums auto francophones",
+  "engine": "xenforo",
+  "access": "cloudflare",
+  "access_notes": "XenForo, protégé par Cloudflare (constaté) : la collecte automatique risque d'être refusée.",
+  "verified": "testé"
+ },
+ {
+  "name": "Forum-Mercedes.com",
+  "url": "https://www.forum-mercedes.com/",
+  "lang": "fr",
+  "category": "Forums auto francophones",
+  "engine": "auto",
+  "access": "libre",
+  "access_notes": "Forum Mercedes francophone (entraide technique).",
+  "verified": "web"
+ },
+ {
+  "name": "Ma-BMW – Forum",
+  "url": "https://www.ma-bmw.com/forum/",
+  "lang": "fr",
+  "category": "Forums auto francophones",
+  "engine": "phpbb",
+  "access": "libre",
+  "access_notes": "Forum BMW francophone.",
+  "verified": "web"
+ },
+ {
+  "name": "L'argus – Forum auto",
+  "url": "https://www.largus.fr/forum-auto/",
+  "lang": "fr",
+  "category": "Forums auto francophones",
+  "engine": "auto",
+  "access": "libre",
+  "access_notes": "Pannes, mécanique et entretien, technologie.",
+  "verified": "web"
+ },
+ {
+  "name": "Forum Auto Matmut",
+  "url": "https://forum-auto.matmut.fr/",
+  "lang": "fr",
+  "category": "Forums auto francophones",
+  "engine": "auto",
+  "access": "libre",
+  "access_notes": "Pannes classées par marque et modèle.",
+  "verified": "web"
+ },
+ {
+  "name": "Caradisiac – Forum Auto",
+  "url": "https://forum-auto.caradisiac.com/",
+  "lang": "fr",
+  "category": "Forums auto francophones",
+  "engine": "auto",
+  "access": "libre",
+  "access_notes": "Grand forum auto français (pôle technique).",
+  "verified": "connu"
+ },
+ {
+  "name": "Autotitre – Forum",
+  "url": "https://www.autotitre.com/forum/",
+  "lang": "fr",
+  "category": "Forums auto francophones",
+  "engine": "auto",
+  "access": "libre",
+  "access_notes": "Forum auto généraliste francophone.",
+  "verified": "web"
+ },
+ {
+  "name": "HardWare.fr – Auto-Moto",
+  "url": "https://forum.hardware.fr/hfr/Discussions/Auto-Moto/liste_sujet-1.htm",
+  "lang": "fr",
+  "category": "Forums auto francophones",
+  "engine": "auto",
+  "access": "libre",
+  "access_notes": "Catégorie Auto-Moto du forum HardWare.fr.",
+  "verified": "web",
+  "include": "/hfr/Discussions/Auto-Moto/"
+ },
+ {
+  "name": "Moteur.ma – Forum (Maroc)",
+  "url": "https://www.moteur.ma/fr/forum/",
+  "lang": "fr",
+  "category": "Forums auto francophones",
+  "engine": "auto",
+  "access": "libre",
+  "access_notes": "Forum auto marocain francophone.",
+  "verified": "web"
+ },
+ {
+  "name": "Forum Motorsport Passion",
+  "url": "https://forum.motorsport-passion.com/",
+  "lang": "fr",
+  "category": "Forums auto francophones",
+  "engine": "ips",
+  "access": "libre",
+  "access_notes": "Forum auto francophone (outils de diagnostic, mécanique).",
+  "verified": "web"
+ },
+ {
+  "name": "FrenchCarForum (UK)",
+  "url": "https://frenchcarforum.co.uk/forum/",
+  "lang": "en",
+  "category": "Forums auto francophones",
+  "engine": "phpbb",
+  "access": "libre",
+  "access_notes": "Citroën / Peugeot / Renault en anglais : BSI, diagnostic, codage.",
+  "verified": "web"
+ },
+ {
+  "name": "Tunisia-Sat – Forums",
+  "url": "https://www.tunisia-sat.com/forums/",
+  "lang": "ar",
+  "category": "Forums auto (autres langues)",
+  "engine": "auto",
+  "access": "compte",
+  "access_notes": "Grand forum tunisien (satellite, électronique) avec rubrique automobile : indiquez l'URL de cette rubrique. Non revérifié.",
+  "verified": "connu"
+ },
+ {
+  "name": "Motor-Talk",
+  "url": "https://www.motor-talk.de/forum/",
+  "lang": "de",
+  "category": "Forums auto (autres langues)",
+  "engine": "auto",
+  "access": "libre",
+  "access_notes": "Plus grand forum auto allemand.",
+  "verified": "web"
+ },
+ {
+  "name": "Drive2 – Авто Электроника",
+  "url": "https://www.drive2.ru/communities/3037/",
+  "lang": "ru",
+  "category": "Forums auto (autres langues)",
+  "engine": "auto",
+  "access": "libre",
+  "access_notes": "Communauté « Électronique auto » de Drive2.",
+  "verified": "web"
+ },
+ {
+  "name": "DonanımHaber – Otomobil yardım / motor / mekanik",
+  "url": "https://forum.donanimhaber.com/otomobil-yardim-motor-mekanik-multimedya--f428",
+  "lang": "tr",
+  "category": "Forums auto (autres langues)",
+  "engine": "auto",
+  "access": "libre",
+  "access_notes": "Section automobile du grand forum turc.",
+  "verified": "web"
+ },
+ {
+  "name": "Forum Quattroruote",
+  "url": "https://forum.quattroruote.it/",
+  "lang": "it",
+  "category": "Forums auto (autres langues)",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "Forum auto italien.",
+  "verified": "web"
+ },
+ {
+  "name": "Forum AutoDiagnostic.it",
+  "url": "https://forum.autodiagnostic.it/",
+  "lang": "it",
+  "category": "Forums auto (autres langues)",
+  "engine": "ips",
+  "access": "libre",
+  "access_notes": "Diagnostic automobile (italien).",
+  "verified": "web"
+ },
+ {
+  "name": "Autopareri",
+  "url": "https://www.autopareri.com/forums/",
+  "lang": "it",
+  "category": "Forums auto (autres langues)",
+  "engine": "ips",
+  "access": "libre",
+  "access_notes": "Forum auto italien.",
+  "verified": "connu"
+ },
+ {
+  "name": "Oficina Brasil – Direto do Fórum",
+  "url": "https://oficinabrasil.com.br/noticia/direto-do-forum",
+  "lang": "pt",
+  "category": "Forums auto (autres langues)",
+  "engine": "auto",
+  "access": "libre",
+  "access_notes": "Cas pratiques de réparateurs brésiliens (le forum complet demande une inscription).",
+  "verified": "web"
+ },
+ {
+  "name": "Almohandes (المهندس)",
+  "url": "https://almohandes.org/",
+  "lang": "ar",
+  "category": "Forums auto (autres langues)",
+  "engine": "discourse",
+  "access": "libre",
+  "access_notes": "Communauté d'ingénieurs arabophones (sujets automobiles). Discourse : API JSON.",
+  "verified": "web"
+ },
+ {
+  "name": "The Truckers Report – Mécanique poids lourds",
+  "url": "https://www.thetruckersreport.com/truckingindustryforum/",
+  "lang": "en",
+  "category": "Poids lourds / Agricole",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "Section « Heavy Duty Diesel Truck Mechanics » : ECM, DDEC, Cummins.",
+  "verified": "web"
+ },
+ {
+  "name": "Heavy Equipment Forums",
+  "url": "https://www.heavyequipmentforums.com/",
+  "lang": "en",
+  "category": "Poids lourds / Agricole",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "Engins de chantier : hydraulique, électricité, diagnostic.",
+  "verified": "connu"
+ },
+ {
+  "name": "TractorByNet",
+  "url": "https://www.tractorbynet.com/forums/",
+  "lang": "en",
+  "category": "Poids lourds / Agricole",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "Tracteurs et matériel agricole.",
+  "verified": "connu"
+ },
+ {
+  "name": "Cummins Forum",
+  "url": "https://www.cumminsforum.com/",
+  "lang": "en",
+  "category": "Poids lourds / Agricole",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "Moteurs Cummins / pick-up Ram.",
+  "verified": "connu"
+ },
+ {
+  "name": "Powerstroke.org",
+  "url": "https://www.powerstroke.org/",
+  "lang": "en",
+  "category": "Poids lourds / Agricole",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "Diesel Ford Powerstroke.",
+  "verified": "connu"
+ },
+ {
+  "name": "Duramax Forum",
+  "url": "https://www.duramaxforum.com/",
+  "lang": "en",
+  "category": "Poids lourds / Agricole",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "Diesel GM Duramax.",
+  "verified": "connu"
+ },
+ {
+  "name": "VWVortex",
+  "url": "https://www.vwvortex.com/",
+  "lang": "en",
+  "category": "Marques (sections techniques)",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "Volkswagen / Audi.",
+  "verified": "connu"
+ },
+ {
+  "name": "Audizine",
+  "url": "https://www.audizine.com/forum/",
+  "lang": "en",
+  "category": "Marques (sections techniques)",
+  "engine": "vbulletin",
+  "access": "libre",
+  "access_notes": "Audi (codage, électricité, ECU).",
+  "verified": "web"
+ },
+ {
+  "name": "AudiWorld",
+  "url": "https://www.audiworld.com/forums/",
+  "lang": "en",
+  "category": "Marques (sections techniques)",
+  "engine": "vbulletin",
+  "access": "libre",
+  "access_notes": "Audi (dont section VAG-COM).",
+  "verified": "web"
+ },
+ {
+  "name": "Bimmerforums",
+  "url": "https://www.bimmerforums.com/forum/",
+  "lang": "en",
+  "category": "Marques (sections techniques)",
+  "engine": "vbulletin",
+  "access": "libre",
+  "access_notes": "BMW (électricité, codage).",
+  "verified": "connu"
+ },
+ {
+  "name": "Bimmerfest",
+  "url": "https://www.bimmerfest.com/forums/",
+  "lang": "en",
+  "category": "Marques (sections techniques)",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "BMW.",
+  "verified": "connu"
+ },
+ {
+  "name": "MBWorld",
+  "url": "https://mbworld.org/forums/",
+  "lang": "en",
+  "category": "Marques (sections techniques)",
+  "engine": "vbulletin",
+  "access": "libre",
+  "access_notes": "Mercedes-Benz.",
+  "verified": "web"
+ },
+ {
+  "name": "BenzWorld",
+  "url": "https://www.benzworld.org/forums/",
+  "lang": "en",
+  "category": "Marques (sections techniques)",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "Mercedes-Benz.",
+  "verified": "connu"
+ },
+ {
+  "name": "Peugeot Forums (UK)",
+  "url": "https://www.peugeotforums.com/",
+  "lang": "en",
+  "category": "Marques (sections techniques)",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "Peugeot (anglais).",
+  "verified": "connu"
+ },
+ {
+  "name": "Fiat Forum",
+  "url": "https://www.fiatforum.com/",
+  "lang": "en",
+  "category": "Marques (sections techniques)",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "Fiat / Alfa / Lancia.",
+  "verified": "web"
+ },
+ {
+  "name": "TDIClub",
+  "url": "https://forums.tdiclub.com/",
+  "lang": "en",
+  "category": "Marques (sections techniques)",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "Diesel TDI VAG.",
+  "verified": "connu"
+ },
+ {
+  "name": "ClubLexus",
+  "url": "https://www.clublexus.com/forums/",
+  "lang": "en",
+  "category": "Marques (sections techniques)",
+  "engine": "vbulletin",
+  "access": "libre",
+  "access_notes": "Lexus / Toyota.",
+  "verified": "web"
+ },
+ {
+  "name": "Toyota Nation",
+  "url": "https://www.toyotanation.com/",
+  "lang": "en",
+  "category": "Marques (sections techniques)",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "Toyota.",
+  "verified": "connu"
+ },
+ {
+  "name": "IH8MUD",
+  "url": "https://forum.ih8mud.com/",
+  "lang": "en",
+  "category": "Marques (sections techniques)",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "Toyota 4x4 (Land Cruiser).",
+  "verified": "connu"
+ },
+ {
+  "name": "Honda-Tech",
+  "url": "https://honda-tech.com/forums/",
+  "lang": "en",
+  "category": "Marques (sections techniques)",
+  "engine": "vbulletin",
+  "access": "libre",
+  "access_notes": "Honda / Acura.",
+  "verified": "web"
+ },
+ {
+  "name": "Rennlist",
+  "url": "https://rennlist.com/forums/",
+  "lang": "en",
+  "category": "Marques (sections techniques)",
+  "engine": "vbulletin",
+  "access": "libre",
+  "access_notes": "Porsche.",
+  "verified": "web"
+ },
+ {
+  "name": "LandyZone",
+  "url": "https://www.landyzone.co.uk/",
+  "lang": "en",
+  "category": "Marques (sections techniques)",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "Land Rover.",
+  "verified": "connu"
+ },
+ {
+  "name": "Vauxhall Owners Network",
+  "url": "https://www.vauxhallownersnetwork.co.uk/",
+  "lang": "en",
+  "category": "Marques (sections techniques)",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "Opel / Vauxhall.",
+  "verified": "connu"
+ },
+ {
+  "name": "PriusChat",
+  "url": "https://priuschat.com/",
+  "lang": "en",
+  "category": "Marques (sections techniques)",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "Toyota hybrides.",
+  "verified": "connu"
+ },
+ {
+  "name": "Tesla Motors Club",
+  "url": "https://teslamotorsclub.com/tmc/",
+  "lang": "en",
+  "category": "Marques (sections techniques)",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "Tesla.",
+  "verified": "connu"
+ },
+ {
+  "name": "My Nissan Leaf",
+  "url": "https://mynissanleaf.com/",
+  "lang": "en",
+  "category": "Marques (sections techniques)",
+  "engine": "auto",
+  "access": "libre",
+  "access_notes": "Nissan Leaf (batterie, électronique VE).",
+  "verified": "connu"
+ },
+ {
+  "name": "The Ranger Station",
+  "url": "https://www.therangerstation.com/forums/",
+  "lang": "en",
+  "category": "Marques (sections techniques)",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "Ford Ranger / Explorer.",
+  "verified": "web"
+ },
+ {
+  "name": "Hyundai Forums",
+  "url": "https://www.hyundai-forums.com/",
+  "lang": "en",
+  "category": "Marques (sections techniques)",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "Hyundai.",
+  "verified": "connu"
+ },
+ {
+  "name": "Kia Forums",
+  "url": "https://www.kia-forums.com/",
+  "lang": "en",
+  "category": "Marques (sections techniques)",
+  "engine": "xenforo",
+  "access": "libre",
+  "access_notes": "Kia.",
+  "verified": "connu"
+ }
+]
